@@ -3,3 +3,13 @@
 _A Stripe integration made easy!_
 
 The aim of this package is to make integrating your Redwoodjs app with Stripe API as easy as possible
+
+* Installation
+
+```
+yarn add redwoodjs-stripe
+yarn redwoodjs-stripe setup
+```
+
+* Quick Start
+During the setup process, you will be asked whether you would like to create dummy data for the demo page. This is very useful when you do not have any products in your Stripe account.
