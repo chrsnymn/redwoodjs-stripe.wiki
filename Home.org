@@ -1,3 +1,0 @@
-# Redwoodjs-stripe
-
-_A Stripe integration made easy!_
