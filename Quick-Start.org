@@ -4,12 +4,12 @@
 
 The aim of this package is to make integrating your Redwoodjs app with Stripe API as easy as possible
 
-**Preflight**
+*Preflight*
 
 - [Stripe CLI](https://github.com/stripe/stripe-cli) for webhook integration
 - [Stripe API keys](https://dashboard.stripe.com/dashboard) nearby
 
-**In terminal**
+*In terminal*
 
 ```
 npx @redwoodjs-stripe/cli setup
