@@ -3,9 +3,9 @@ There are more than one way to integrate the plugin, the simplest is by using th
 ****Preflight****
 
 - [Stripe CLI](https://github.com/stripe/stripe-cli) for webhook integration
-- [Stripe API keys](https://dashboard.stripe.com/dashboard) nearby************
+- [Stripe API keys](https://dashboard.stripe.com/dashboard) nearby
 
-****In terminal***
+**In terminal**
 
 ```
 yarn add @redwoodjs-stripe/api
@@ -14,8 +14,8 @@ yarn add @redwoodjs-stripe/web
 
 After installing the plugin you would need to add code to import the services and sdl. In order for your Redwoodjs app to use them they need to be imported and added to your graphQL handler. Below is just the simplest way to add them, but there a few ways depending on what your graphql.js file looks like.
 
-api/src/functions/graphql.js
-
+_api/src/functions/graphql.js_
+```js
 import { stripeServices, stripeSchemas } from 'redwoodjs-stripe/api'
 
 ...
@@ -30,11 +30,13 @@ export const handler = createGraphQLHandler({
     db.$disconnect()
   },
 })
-Setting up the <StripeProvider/> and user mapping
+```
+
+### Setting up the `<StripeProvider/>` and user mapping
 The plugin uses React's [context](https://beta.reactjs.org/reference/react/useContext) to keep track of Stripe customers and to manage the plugin cart. To make use of the context you would need to wrap your store's Routes in the <StripeProvider/>. The simplest way is by wrapping the children of a layout.
 
-web/src/layouts/MainLayout
-
+_web/src/layouts/MainLayout_
+```js
 import { StripeProvider } from 'redwoodjs-stripe/web'
 
 ...
@@ -47,4 +49,6 @@ import { StripeProvider } from 'redwoodjs-stripe/web'
     </StripeProvider>
   )
 }
+```
+
 Once those have been set up all you would need to do would be to use the methods and hooks exported from the plugin. You can find more information on that in the [API reference](https://github.com/chrisvdm/redwoodjs-stripe/wiki/)
