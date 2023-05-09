@@ -12,13 +12,11 @@ import { createStripeCustomer } from '@redwoodjs-stripe/api';
 
 ### StripeProvider
 
-<a name="api--stripe-provider">Uses React context to manage the StripeCart, store customer data and contain the plugin logic on the web side.
+<a name="api--stripe-provider">Uses React context to manage the StripeCart, store customer data and contain the plugin logic on the web side. You can choose to not use the provider but then you would have to manually manage customers when checking out and use your own cart.
 
-There are two ways to use the `<StripeProvider/>`. The first would be to wrap it around your storefront component (Example 1). This would be fine for a single page store, however if you have a more complicated store then the second and preferred approach will be better (Example 2). The second and preferred way is to wrap the group of `<Routes/>` that will make up your store with the provider inside the `<Router/>` using `<Set/>`. You can find out more about the RedwoodJS Router in their [documentation](https://redwoodjs.com/docs/router).
+To use the provider wrap the store components or layout in the `<StripeProvider/>`.
 
-**Example 1**
-
-Simple use case
+**Example**
 
 ```jsx
 import { StripeProvider } from '@redwoodjs-stripe/web';
@@ -34,29 +32,8 @@ import { StripeProvider } from '@redwoodjs-stripe/web';
 </StripeProvider>;
 ```
 
-**Example 2**
 
-Routes.js 
-
-```jsx
-import { StripeProvider } from 'redwoodjs-stripe/web';
-
-// ...
-<Router>
-
- <Set
-   wrap={StripeProvider}
-   customer={{ search: isLoggedIn ? `email: "${emailFromAuth}"` : '' }}
- >
-   <Route path="/category" page={CategoryPage} name="category" />
-   <Route path="/product" page={ProductPage} name="product" />
-   // ...
- </Set>
- 
-</Router>
-```
-
-#### User Mapping
+### User Mapping
 
 <a name="api--user-mapping">User mapping is managed via the `customer` object passed to the `<StripeProvider/>`. 
 
@@ -65,7 +42,7 @@ import { StripeProvider } from 'redwoodjs-stripe/web';
 ```ts
 type Customer = {
   search: string | '';
-  create: customer | {};
+  id: string | '';
 };
 ```
 
@@ -75,7 +52,7 @@ type Customer = {
 
 ```js
 
-import { StripeProvider } from 'redwoodjs-stripe/web'
+import { StripeProvider } from '@redwoodjs-stripe/web'
 
 // ...
 
@@ -97,7 +74,7 @@ const { authUser } = useAuthentication()
  </Set>
 ```
 
-#### `useStripeCheckout()`
+### `useStripeCheckout()`
 
 <a name="api--use-stripe-checkout"></a>Hook to redirect to Stripe's hosted [Checkout](https://stripe.com/docs/payments/checkout).
 
@@ -106,14 +83,14 @@ Returns an object containing a [`checkout`](#api--use-stripe-checkout--checkout)
 **Example**
 
 ```js
-import { useStripeCheckout } from 'redwoodjs-stripe/web';
+import { useStripeCheckout } from '@redwoodjs-stripe/web';
 
 // ...
 
 const { checkout } = useStripeCheckout();
 ```
 
-##### `checkout(session)`
+#### `checkout()`
 
 <a name="api--use-stripe-checkout--checkout"></a>Creates a [Stripe Checkout Session](https://stripe.com/docs/api/checkout/sessions/create) and redirects to the Stripe Checkout page.
 
@@ -131,6 +108,7 @@ await checkout({
 type Session = {
   mode?: string; // optional if cart items have 'type' as part their objects, else defaults to 'once-off'
   cart?: Product[]; // 'cart' is not required when using built-in cart
+  customer: string; // optional when using user mapping via provider
   cancelUrl: string;
   successUrl: string;
 };
