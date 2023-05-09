@@ -1,4 +1,4 @@
-There are more than one way to integrate the plugin, the simplest is by using the setup script, as shown in the [Quick Start guide](https://github.com/chrisvdm/redwoodjs-stripe/wiki/). The other is by manually installing the web and api side code and adding the integration points. Best for when you don't want your api/src/functions/graphql.js file overwritten, however you could just temporarily rename the file and run the setup script (much easier).
+There are more than one way to integrate the plugin, the simplest is by using the setup script, as shown in the [Quick Start](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Quick-Start) guide. The other is by manually installing the web and api side code and adding the integration points. Best for when you don't want your api/src/functions/graphql.js file overwritten, however you could just temporarily rename the file and run the setup script (much easier).
 
 ****Preflight****
 
@@ -65,4 +65,4 @@ import { useStripeCheckout } from '@redwoodjs-stripe/web';
 // api-side
 import { createStripeCustomer } from '@redwoodjs-stripe/api';
 ```
-You can find more information on that in the [API reference](https://github.com/chrisvdm/redwoodjs-stripe/wiki/)
+You can find more information on that in the [API reference](https://github.com/chrisvdm/redwoodjs-stripe/wiki/API-Reference)
