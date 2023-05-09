@@ -74,7 +74,9 @@ const { authUser } = useAuthentication()
  </Set>
 ```
 
-### `useStripeCheckout()`
+### Stripe Checkout hook
+
+**`useStripeCheckout()`**
 
 <a name="api--use-stripe-checkout"></a>Hook to redirect to Stripe's hosted [Checkout](https://stripe.com/docs/payments/checkout).
 
@@ -90,7 +92,9 @@ import { useStripeCheckout } from '@redwoodjs-stripe/web';
 const { checkout } = useStripeCheckout();
 ```
 
-#### `checkout()`
+#### Checkout
+
+**`checkout()`**
 
 <a name="api--use-stripe-checkout--checkout"></a>Creates a [Stripe Checkout Session](https://stripe.com/docs/api/checkout/sessions/create) and redirects to the Stripe Checkout page.
 
@@ -114,7 +118,9 @@ type Session = {
 };
 ```
 
-#### `useStripeCart()`
+### Stripe Cart hook
+
+**`useStripeCart()`**
 
 <a name="api--use-stripe-cart"></a>Hook to manage the Stripe Cart. Returns an object with the cart api (described below).
 
@@ -131,7 +137,9 @@ const { cart, clearCart, addToCart, removeFromCart, editCartItem } =
 
 <a name="api--use-stripe-cart--cart"></a>
 
-##### `cart`
+##### List cart items
+
+**`cart`**
 
 An array of `StripeItem` objects. Each item in the array has the following shape:
 
@@ -150,11 +158,19 @@ Each object _must_ contain an `id`. This `id` corresponds to the StripePrice's `
 
 If you're checking out with both recurring and once-off items, `type` needs to be included in the object.
 
-##### `clearCart()`
+##### Remove cart items
+
+**`clearCart()`**
 
 Removes all items from `cart`.
 
-##### `addToCart(product)`
+```js
+  clearCart()
+```
+
+##### Add item to cart
+
+**`addToCart(product)`**
 
 Adds a `Product` to the `cart`.
 
@@ -165,7 +181,9 @@ addToCart({
 });
 ```
 
-##### `removeFromCart(id)`
+##### Remove item from cart
+
+**`removeFromCart(id)`**
 
 Removes an item from the `cart` via the item's `id`.
 
@@ -173,7 +191,9 @@ Removes an item from the `cart` via the item's `id`.
 removeFromCart('price_12345');
 ```
 
-##### `editCartItem(id, details)`
+##### Edit cart item
+
+**`editCartItem(id, details)`**
 
 Edits the cart item. For example, to change the `quantity`:
 
@@ -189,7 +209,9 @@ type Details = {
 };
 ```
 
-#### `useStripeCustomerPortal()`
+### Stripe Customer Portal hook
+
+**`useStripeCustomerPortal()`**
 
 <a name="api--use-stripe-customer-portal"></a>Hook for [Stripe's Customer Portal](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal) logic. Requires a customer search query to have been passed to the [`<StripeProvider/>`](#api--stripe-provider). In other words, an authenticated user.
 
