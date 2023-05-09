@@ -223,7 +223,9 @@ import { useStripeCustomerPortal } from '@redwoodjs-stripe/web';
 const { redirectToStripeCustomerPortal } = useStripeCustomerPortal();
 ```
 
-##### `redirectToStripeCustomerPortal(portalSession, skipAuth = false)`
+#### Redirect to Stripe Customer Portal
+
+**`redirectToStripeCustomerPortal(portalSession, skipAuth = false)`**
 
 Creates a Stripe Customer Portal Session and redirects to Stripe's Customer Portal page.
 
@@ -249,7 +251,9 @@ type PortalSession = {
 
 Set the second parameter, `skipAuth`, to `true` when testing the Customer Portal redirect if you have not yet set up user authentication in your app. Once authentication is set up please remove the argument.
 
-##### `createStripeCustomerPortalConfig(portalConfig)`
+#### Create Stripe Portal Configuration
+
+**`createStripeCustomerPortalConfig(portalConfig)`**
 
 Creates a [Customer Portal Configuration](https://stripe.com/docs/api/customer_portal/configuration) object.
 
@@ -261,7 +265,9 @@ type PortalConfig = {
 }
 ````
 
-#### `<StripeItemsCell params={priceParams, productParams}/>`
+### StripeItemsCell
+
+**`<StripeItemsCell params={priceParams, productParams}/>`**
 
 <a name="api--stripe-items-cell"></a>As part of the setup process, a `<StripeProductsCell/>` gets generated inside of your app's `components` folder.
 
@@ -331,11 +337,13 @@ The Cell has it's own UI for illustrative purpose. You should replace the UI wit
 
 <a name="api--api"></a>
 
-#### Webhook handling
+### Webhook handling
 
 <a name="api--webhook-handling"></a>As part of the setup process, a `/stripeWebhook` function is generated. It uses the plugin handler function to verify and manage webhook events.
 
-##### `handleStripeWebhooks(event, context, webhookObject, verify = false)`
+#### Stripe Webhook Handler
+
+**`handleStripeWebhooks(event, context, webhookObject, verify = false)`**
 
 <a name="api--handle-stripe-webhooks"></a>This function verifies and manages [Stripe webhook events](https://stripe.com/docs/webhooks/stripe-events).
 
@@ -356,13 +364,13 @@ const { results } = await handleStripeWebhooks(event, context, {
 
 [webhook signature verification](https://stripe.com/docs/webhooks/signatures) is enabled by default, and can be disabled by providing `false` for the `verify` parameter.
 
-##### Installing Stripe CLI
+#### Installing Stripe CLI
 
 <a name="api--installion-stripe-cli"></a>To use webhooks and Stripe webhook events, we recommend installing the [Stripe CLI](https://github.com/stripe/stripe-cli).
 
 After logging in you'll be given a webhook secret. Make sure it matches the `STRIPE_WEBHOOK_SK` key in your `.env` file
 
-##### Testing Stripe webhooks locally
+#### Testing Stripe webhooks locally
 
 <a name="api--testing-stripe-webhooks"></a>
 
@@ -376,11 +384,13 @@ After logging in you'll be given a webhook secret. Make sure it matches the `STR
 
 `stripe trigger customer.updated`
 
-#### Services
+### Services
 
 <a name="api--services"></a>Services used in the plugin can also be imported into your project to build custom Services for more-complicated use cases.
 
-##### `createStripeCheckoutSession(session)`
+#### Create Stripe Checkout Session
+
+**`createStripeCheckoutSession(session)`**
 
 Creates a Stripe Checkout Session and returns a Session object.
 
@@ -416,7 +426,9 @@ type CartItem = {
 };
 ```
 
-##### `searchLatestStripeCustomer(string)`
+#### Search for last added Stripe Customer
+
+**`searchLatestStripeCustomer(string)`**
 
 Accepts a [Search API query](https://stripe.com/docs/search#search-query-language) and returns the Customer object of the last created Customer that matches the search query.
 
@@ -426,7 +438,9 @@ import { searchLatestStripeCustomer } from '@redwoodjs-stripe/api';
 const customer = await searchLatestStripeCustomer('email: "user@test.com"');
 ```
 
-##### `createStripeCustomer(customer)`
+#### Create new Stripe Customer
+
+**`createStripeCustomer(customer)`**
 
 Accepts an object with data to create a new Stripe customer and returns the newly created Stripe Customer object.
 
@@ -436,8 +450,7 @@ import { createStripeCustomer } from '@redwoodjs-stripe/api';
 const customer = await createStripeCustomer({ email });
 ```
 
-
-#### Schemas
+### Schemas
 
 <a name="api--schemas"></a>Schemas are imported from the plugin. You can view the sdl files [here](https://github.com/chrisvdm/redwoodjs-stripe/tree/main/src/api/schemas). Although I tried to have the sdls match the [Stripe objects](https://stripe.com/docs/api), there may be times you need something more. For that reason my sdl files follow a naming convention so that you can add your own custom Stripe sdl files without there being a conflict.
 
