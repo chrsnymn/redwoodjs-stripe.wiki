@@ -12,6 +12,7 @@ yarn add @redwoodjs-stripe/api
 yarn add @redwoodjs-stripe/web
 ```
 
+### Importing services and sdl
 After installing the plugin you would need to add code to import the services and sdl. In order for your Redwoodjs app to use them they need to be imported and added to your graphQL handler. Below is just the simplest way to add them, but there a few ways depending on what your graphql.js file looks like.
 
 _api/src/functions/graphql.js_
@@ -32,7 +33,7 @@ export const handler = createGraphQLHandler({
 })
 ```
 
-### Setting up the `<StripeProvider/>` and user mapping
+### Setting up the StripeProvider and user mapping
 The plugin uses React's [context](https://beta.reactjs.org/reference/react/useContext) to keep track of Stripe customers and to manage the plugin cart. To make use of the context you would need to wrap your store's Routes in the <StripeProvider/>. The simplest way is by wrapping the children of a layout.
 
 _web/src/layouts/MainLayout_
