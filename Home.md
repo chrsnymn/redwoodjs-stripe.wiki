@@ -1,16 +1,14 @@
-# redwoodjs-stripe
-
-A Redwood/Stripe integration made easy! 
+*A Redwood/Stripe integration made easy!*
 
 The aim of this plugin is to allow users to create a commerce site with minimal configuration. After running the setup command users will have a demo storefront generated into their app which uses a simple cart machine for cart items and uses Stripe Checkout to checkout. The demo store can either be customised by the user or used as documentation for building their own storefront.
 
-**Main features:** <a name='features'></a>
+**Main features:**
 
 - Stripe Checkout via `useStripeCheckout()` hook
 - Subscription support via `useStripeCustomerPortal()` hook
 - Persistent cart functionality via `useStripeCart()` hook
 - User mapping via `<StripeProvider/>`
-- Setup script to build a working demo `yarn redwoodjs-stripe setup`
+- Setup script to build a working demo `npx @redwoodjs-stripe/cli setup`
 - Schemas and services are imported from plugin. Barely any boilerplate needed
 
 There's an (example store)[https://github.com/redwoodjs/example-store-stripe] that is bit more realistic in its application of the plugin if you need a slightly more complicated example. 
@@ -20,7 +18,7 @@ There's an (example store)[https://github.com/redwoodjs/example-store-stripe] th
 <a name='limitations'></a>Majority of these will be fixed in upcoming releases.
 - Setup script will overwrite `api/src/functions/graphql.js`. This file is used to import the services and sdl from the plugin. If you have made changes to your file after creating your Redwoodjs app then you can either import the services and schemas manually and not run the setup script or rename your file temporarily then run the setup script.
 ```js
-import { stripeServices, stripeSchemas } from 'redwoodjs-stripe/api'
+import { stripeServices, stripeSchemas } from '@redwoodjs-stripe/api'
 ```
 - There's currently no Typescript support
 - There's no integration tests
@@ -36,106 +34,17 @@ import { stripeServices, stripeSchemas } from 'redwoodjs-stripe/api'
 - [Contributing]()
 - [Useful Links](#links)
 
-## Installation
-
-There are more than one way to integrate the plugin, the simplest is by using the setup script, as shown in the [Quick Start guide](). The other is by manually adding the integration points. Best for when you don't want your `api/src/functions/graphql.js` file overwritten, however you could just temporarily rename the file and run the setup script.
-
-First you start with installing the plugin from npm
-```
-yarn add redwoodjs-stripe
-```
-
-After installing the plugin you would need to add code to import the services and sdl. In order for your Redwoodjs app to use them they need to be imported and added to your graphQL handler. Below is just the simplest way to add them, but there a few ways depending on what your  `graphql.js` file looks like. 
-
-`api/src/functions/graphql.js`
-```js
-import { stripeServices, stripeSchemas } from 'redwoodjs-stripe/api'
-
-...
-
-export const handler = createGraphQLHandler({
-  loggerConfig: { logger, options: {} },
-  directives,
-  sdls: { ...sdls, ...stripeSchemas },
-  services: { ...services, ...stripeServices },
-  onException: () => {
-    // Disconnect from your database with an unhandled exception.
-    db.$disconnect()
-  },
-})
-```
+### Where to next? 
+Go over to the Quick Start guide to start playing around
 
 
 
 
 
+------------------------
 
 
 
-### Setting up the `<StripeProvider/>` and user mapping
-
-The plugin uses React's [context](https://beta.reactjs.org/reference/react/useContext) to keep track of Stripe customers and to manage the plugin cart. To make use of the context you would need to wrap your store's Routes in the `<StripeProvider/>`. The simplest way is by wrapping the children of a layout.
-
-`web/src/layouts/MainLayout`
-
-```js
-import { StripeProvider } from 'redwoodjs-stripe/web'
-
-...
-
- return (
-    <StripeProvider customer={customer}>
-        <Header/>
-        {children}
-        <Footer />
-    </StripeProvider>
-  )
-}
-```
-
-Once those have been set up all you would need to do would be to use the methods and hooks exported from the plugin. You can find more information on that in the [API reference]()
-
-
-<hr/>
-- [Installation](#installation)
-- [Usage](#usage)
-  - [Web-side API Reference](#api--web)
-    - [StripeProvider](#api--stripe-provider)
-    - [User mapping](#api--user-mapping)
-    - [useStripeCheckout](#api--use-stripe-checkout)
-    - [useStripeCart](#api--use-stripe-cart)
-    - [useStripeCustomerPortal](#api--use-stripe-customer-portal)
-    - [StripeItemsCell](#api--stripe-items-cell)
-  - [Api-side API Reference](#api--api)
-    - [Webhook handling](#api--webhook-handling)
-    - [Services](#api--services)
-    - [Schemas](#api--schemas)
-- [Current Features](#features)
-- [Current progress](#current-progress)
-- [How you can help](#contribution)
-- [Links](#links)
-
-- [Thank you](#thank-you)
-
-
-## Installation
-
-<a name="installation"></a>Installation of the plugin involves a setup step which collects your Stripe API keys and integrates things.
-
-**Preflight**
-
-- [Stripe CLI](https://github.com/stripe/stripe-cli) for webhook integration
-- [Stripe API keys](https://dashboard.stripe.com/dashboard) nearby
-
-**In terminal**
-
-```
-yarn add redwoodjs-stripe
-yarn redwoodjs-stripe setup
-yarn rw dev
-```
-
-Once the plugin is installed and set up navigate to [localhost:8910/stripe-demo](http://localhost:8910/stripe-demo) to see a little demo of how to use the plugin
 
 ## Usage
 
