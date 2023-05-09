@@ -1,1 +1,0 @@
-The plugin has its own webhook handler
