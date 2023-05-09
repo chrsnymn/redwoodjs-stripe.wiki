@@ -1,4 +1,4 @@
-*A Redwood/Stripe integration made easy!*
+🚀A Redwood/Stripe integration made easy!🚀
 
 The aim of this plugin is to allow users to create a commerce site with minimal configuration. After running the setup command users will have a demo storefront generated into their app which uses a simple cart machine for cart items and uses Stripe Checkout to checkout. The demo store can either be customised by the user or used as documentation for building their own storefront.
 
@@ -12,7 +12,7 @@ The aim of this plugin is to allow users to create a commerce site with minimal 
 - Schemas and services are imported from plugin. Barely any boilerplate needed
 - Demo store as in-app API reference
 
-There's an (example store)[https://github.com/redwoodjs/example-store-stripe] that is bit more realistic in its application of the plugin if you need a slightly more complicated example. 
+There's an [example store](https://github.com/redwoodjs/example-store-stripe) that is bit more realistic in its application of the plugin if you need a slightly more complicated example. 
 
 **Limitations**
 
@@ -31,9 +31,9 @@ import { stripeServices, stripeSchemas } from '@redwoodjs-stripe/api'
 - [Installation](#installation)
 - [API Reference]()
 - [Example Store](https://github.com/redwoodjs/example-store-stripe)
+- [Useful Links]()
 
-### Where to next? 
-Go over to the Quick Start guide to start playing around
+
 
 ## How you can help
 
@@ -43,17 +43,6 @@ Go over to the Quick Start guide to start playing around
 - Help maintain the [Redwoodjs-stripe-example-store repo](https://github.com/redwoodjs/example-store)
 - Send good vibes :)
 
-## Useful Links
-
-<a name="links"></a>
-
-- [Stripe + Redwood Integration package discusson](https://community.redwoodjs.com/t/stripe-redwood-integration-package/2226) in the Redwood forum
-- [Stripe + Redwood Integration Proof of Concept Repo](https://github.com/redwoodjs/payments) (work in progress)
-- [Stripe + Redwood example store](https://github.com/redwoodjs/example-store) using Redwood and Stripe (open to contributors)
-- [Roadmap](https://github.com/chrisvdm/redwoodjs-stripe/issues/1)
-- [Sandbox](https://github.com/chrisvdm/test-app) a sandbox app for testing plugin integration before putting in the example store
-
-
 ## Thank you
 
 <a name="thank-you"></a>
@@ -61,4 +50,7 @@ Go over to the Quick Start guide to start playing around
 The teams from [Stripe](https://stripe.com/) and [RedwoodJS](https://redwoodjs.com/) who have supported this project from day one.
 
 Everybody else who contributed in code, pep talks and every other way!
+
+## Where to next? 
+Go over to the Quick Start guide to start playing around
 
