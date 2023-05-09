@@ -1,8 +1,6 @@
-# Redwoodjs-stripe
-
 *A Stripe integration made easy!*
 
-The aim of this package is to make integrating your Redwoodjs app with Stripe API as easy as possible
+The aim of this package is to make integrating your RedwoodJS app with Stripe API as easy as possible. As in you only need to type in one command into your terminal.
 
 **Preflight**
 
