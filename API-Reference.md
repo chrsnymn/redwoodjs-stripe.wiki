@@ -1,21 +1,27 @@
+The plugin library is divided into a web side and an api side. You'd import methods from each side depending on where you need them in your app ([RedwoodJS documentation](https://redwoodjs.com/docs/tutorial/chapter1/file-structure) on "sides"):
 
+```js
+// web-side
+import { useStripeCheckout } from '@redwoodjs-stripe/web';
 
-### Web-side API Reference
+// api-side
+import { createStripeCustomer } from '@redwoodjs-stripe/api';
+```
 
-<a name="api--web"></a>After setting up your app via the setup command, you'll see that a demo page has been added to your app. This is intended as an in-app API reference.
+## Web-side API Reference
 
-#### `<StripeProvider customer/>`
+### StripeProvider
 
 <a name="api--stripe-provider">Uses React context to manage the StripeCart, store customer data and contain the plugin logic on the web side.
 
-There are two ways to use the `<StripeProvider/>`. The first would be to wrap it around your storefront component (Example 1). This would be fine for a single page store, however if you have a more complicated store then the second and preferred approach will be better (Example 2). The second and preferred way is to wrap the group of `<Routes/>` that will make up your store with the provider inside the `<Router/>` using `<Set/>`. You can find out more about the RedwoodJS Router in their [documentaion](https://redwoodjs.com/docs/router).
+There are two ways to use the `<StripeProvider/>`. The first would be to wrap it around your storefront component (Example 1). This would be fine for a single page store, however if you have a more complicated store then the second and preferred approach will be better (Example 2). The second and preferred way is to wrap the group of `<Routes/>` that will make up your store with the provider inside the `<Router/>` using `<Set/>`. You can find out more about the RedwoodJS Router in their [documentation](https://redwoodjs.com/docs/router).
 
 **Example 1**
 
 Simple use case
 
 ```jsx
-import { StripeProvider } from 'redwoodjs-stripe/web';
+import { StripeProvider } from '@redwoodjs-stripe/web';
 
 // ...
 
@@ -321,7 +327,7 @@ type ProductParams = {
 
 The Cell has it's own UI for illustrative purpose. You should replace the UI with your own.
 
-### Api-side API Reference
+## Api-side API Reference
 
 <a name="api--api"></a>
 
