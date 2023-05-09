@@ -52,17 +52,5 @@ import { StripeProvider } from '@redwoodjs-stripe/web'
 }
 ```
 
-### Usage
 
-Once those have been set up all you would need to do would be to use the methods and hooks exported from the plugin. 
-
-The plugin library is divided into a `web` side and an `api` side. You'd import methods from each _side_ depending on where you need them in your app ([RedwoodJS documentation](https://redwoodjs.com/docs/tutorial/chapter1/file-structure) on "sides"):
-
-```js
-// web-side
-import { useStripeCheckout } from '@redwoodjs-stripe/web';
-
-// api-side
-import { createStripeCustomer } from '@redwoodjs-stripe/api';
-```
-You can find more information on that in the [API reference](https://github.com/chrisvdm/redwoodjs-stripe/wiki/API-Reference)
+Once those have been set up all you would need to do would be to use the methods and hooks exported from the plugin. You can find more information on that in the [API reference](https://github.com/chrisvdm/redwoodjs-stripe/wiki/API-Reference)
