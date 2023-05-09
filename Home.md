@@ -2,14 +2,15 @@
 
 The aim of this plugin is to allow users to create a commerce site with minimal configuration. After running the setup command users will have a demo storefront generated into their app which uses a simple cart machine for cart items and uses Stripe Checkout to checkout. The demo store can either be customised by the user or used as documentation for building their own storefront.
 
-**Main features:**
+**Current features:**
 
 - Stripe Checkout via `useStripeCheckout()` hook
 - Subscription support via `useStripeCustomerPortal()` hook
-- Persistent cart functionality via `useStripeCart()` hook
+- LoFi persistent cart functionality via `useStripeCart()` hook
 - User mapping via `<StripeProvider/>`
 - Setup script to build a working demo `npx @redwoodjs-stripe/cli setup`
 - Schemas and services are imported from plugin. Barely any boilerplate needed
+- Demo store as in-app API reference
 
 There's an (example store)[https://github.com/redwoodjs/example-store-stripe] that is bit more realistic in its application of the plugin if you need a slightly more complicated example. 
 
@@ -29,41 +30,10 @@ import { stripeServices, stripeSchemas } from '@redwoodjs-stripe/api'
 - [Quick Start](#quick-start)
 - [Installation](#installation)
 - [API Reference]()
-- [Wiki]()
 - [Example Store](https://github.com/redwoodjs/example-store-stripe)
-- [Contributing]()
-- [Useful Links](#links)
 
 ### Where to next? 
 Go over to the Quick Start guide to start playing around
-
-
-
-
-
-------------------------
-
-
-
-
-## Current Features
-
-<a name="features"></a>
-
-- Subscription payments with Stripe Checkout
-  - Customer Portal creation
-- Once-off payments with Stripe Checkout
-- Webhook handling
-- LoFi Cart
-- Demo store as in-app API reference
-
-## Current progress
-
-<a name="current-progress"></a>You can take a look at the [Roadmap](https://github.com/chrisvdm/redwoodjs-stripe/issues/1) for this project for more details and a rough timeline. For a quick status update look below.
-
-**STATUS:** Release Candidate!!!
-
-**ETA** August 2022 🤞
 
 ## How you can help
 
