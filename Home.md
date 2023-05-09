@@ -26,7 +26,7 @@ import { stripeServices, stripeSchemas } from '@redwoodjs-stripe/api'
 
 🚀 Built with help from the awesome people at [Redwood](https://redwoodjs.com/) and [Stripe](https://stripe.com/) 🚀
 
-### Resources
+## Resources
 - [Quick Start](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Quick-Start)
 - [Installation](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Installation)
 - [API Reference](https://github.com/chrisvdm/redwoodjs-stripe/wik/API-Reference)
