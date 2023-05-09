@@ -121,7 +121,7 @@ type Session = {
 **Example**
 
 ```js
-import { useStripeCart } from 'redwoodjs-stripe/web';
+import { useStripeCart } from '@redwoodjs-stripe/web';
 // ...
 const { cart, clearCart, addToCart, removeFromCart, editCartItem } =
   useStripeCart();
@@ -196,7 +196,7 @@ type Details = {
 Returns an object containing a `redirectToStripeCustomerPortal` function.
 
 ```js
-import { useStripeCustomerPortal } from 'redwoodjs-stripe/web';
+import { useStripeCustomerPortal } from '@redwoodjs-stripe/web';
 // ...
 const { redirectToStripeCustomerPortal } = useStripeCustomerPortal();
 ```
@@ -318,7 +318,7 @@ The Cell has it's own UI for illustrative purpose. You should replace the UI wit
 <a name="api--handle-stripe-webhooks"></a>This function verifies and manages [Stripe webhook events](https://stripe.com/docs/webhooks/stripe-events).
 
 ```js
-import { handleStripeWebhooks } from 'redwoodjs-stripe';
+import { handleStripeWebhooks } from '@redwoodjs-stripe';
 // ...
 const { results } = await handleStripeWebhooks(event, context, {
   'customer.updated': async (e) => {
@@ -363,7 +363,7 @@ After logging in you'll be given a webhook secret. Make sure it matches the `STR
 Creates a Stripe Checkout Session and returns a Session object.
 
 ```js
-import { createStripeCheckoutSession } from 'redwoodjs-stripe/api';
+import { createStripeCheckoutSession } from '@redwoodjs-stripe/api';
 // ...
 const newSession = await createStripeCheckoutSession({
   mode: 'payment',
@@ -399,7 +399,7 @@ type CartItem = {
 Accepts a [Search API query](https://stripe.com/docs/search#search-query-language) and returns the Customer object of the last created Customer that matches the search query.
 
 ```js
-import { searchLatestStripeCustomer } from 'redwoodjs-stripe/api';
+import { searchLatestStripeCustomer } from '@redwoodjs-stripe/api';
 // ...
 const customer = await searchLatestStripeCustomer('email: "user@test.com"');
 ```
@@ -409,7 +409,7 @@ const customer = await searchLatestStripeCustomer('email: "user@test.com"');
 Accepts an object with data to create a new Stripe customer and returns the newly created Stripe Customer object.
 
 ```js
-import { createStripeCustomer } from 'redwoodjs-stripe/api';
+import { createStripeCustomer } from '@redwoodjs-stripe/api';
 // ...
 const customer = await createStripeCustomer({ email });
 ```
