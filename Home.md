@@ -1,4 +1,4 @@
-🚀A Redwood/Stripe integration made easy!🚀
+🚀**A Redwood/Stripe integration made easy!**🚀
 
 The aim of this plugin is to allow users to create a commerce site with minimal configuration. After running the setup command users will have a demo storefront generated into their app which uses a simple cart machine for cart items and uses Stripe Checkout to checkout. The demo store can either be customised by the user or used as documentation for building their own storefront.
 
