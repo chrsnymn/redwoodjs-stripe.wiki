@@ -462,3 +462,25 @@ The following Stripe API objects have sdl files:
 - [Payment Methods](https://stripe.com/docs/api/payment_methods)
 - [Coupons](https://stripe.com/docs/api/coupons)
 - [Discounts](https://stripe.com/docs/api/discounts)
+
+## CLI Reference
+
+The plugin comes with a few commands that can be accessed via the @redwoodjs-stripe/cli package. 
+```
+npx @redwoodjs-stripe/cli@latest <command>
+```
+
+### Setup
+
+Sets up the plugin by copying boilerplate and creating a demo store.
+ 
+```
+npx @redwoodjs-stripe/cli@latest setup
+```
+
+### Upgrade
+Installs the latest version of the `api` and `web` sides of the plugin
+
+```
+npx @redwoodjs-stripe/cli@latest upgrade
+```
