@@ -4,8 +4,6 @@ The aim of this plugin is to allow you to create a commerce site with minimal co
 
 After running a setup command you will have a demo store generated into your Redwoodjs app. The demo uses a simple cart machine to manage cart items and uses Stripe Checkout to checkout. You can use the demo store as a reference or just customise it to suite your needs.
 
-Ignore the rest of the page and head over to the [Quick Start](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Quick-Start) guide to check it out.
-
 **Current features:**
 
 - Stripe Checkout via `useStripeCheckout()` hook
