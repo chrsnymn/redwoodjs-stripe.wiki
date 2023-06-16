@@ -46,7 +46,7 @@ type Customer = {
 };
 ```
 
-`search` accepts a [Search API query](https://stripe.com/docs/search#search-query-language) that is used to search for a Stripe Customer. The idea is to use data of your authenticated user to build the search query. In most cases your authentication provider will provide you with an email address that you will be able to use to map to a Stripe Customer.
+`search` accepts a [Search API query](https://stripe.com/docs/search#search-query-language) that is used to search for a Stripe Customer. The idea is to use data of your authenticated user to build the search query. In most cases your authentication provider will provide you with an email address that you will be able to use to map to a Stripe Customer. The search only works for logged in users.
 
 **Example**
 
