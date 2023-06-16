@@ -25,7 +25,7 @@ import { StripeProvider } from '@redwoodjs-stripe/web';
 
 <StripeProvider
   customer={{
-    search: isLoggedIn ? `email: "${emailFromAuth}"` : '',
+    search: isAuthenticated ? `email: "${emailFromAuthUser}"` : '',
   }}
 >
   <Storefront />
@@ -46,32 +46,63 @@ type Customer = {
 };
 ```
 
-`search` accepts a [Search API query](https://stripe.com/docs/search#search-query-language) that is used to search for a Stripe Customer. The idea is to use data of your authenticated user to build the search query. In most cases your authentication provider will provide you with an email address that you will be able to use to map to a Stripe Customer. The search only works for logged in users.
+`search` accepts a [Search API query](https://stripe.com/docs/search#search-query-language) that is used to search for a Stripe Customer that matches the authenticated user's search string. In most cases your authentication provider will provide you with an email address that you will be able to use to build a search query string to map to a Stripe Customer. Note that a 'search' can only be used when a user is logged in. If nobody is logged in pass `''` or do not pass a `search` parameter to the customer object. 
+
+In other cases you can pass get the Stripe Customer ID yourself and add that to the customer object. This is an example from the [example-store-stripe](https://github.com/redwoodjs/example-store-stripe) repo. The Example Store uses DBAuth for authentication. The Stripe Customer Id is saved under `stripeId` in the User table. All the logic is on the backend for security. Some services are available to import, but more on that in the API Side Reference. This could look different depending on your authentication method.
 
 **Example**
+
+_api/src/services/users/users.js_
+
+```js
+import {
+  stripeCustomerSearch,
+  createStripeCustomer,
+} from '@redwoodjs-stripe/api'
+
+// ...
+
+export const addStripeId = async ({ id: userId }) => {
+  let stripeId = ''
+  const { email } = await getCustomerEmail({ id: userId })
+
+  // get customerID from Stripe using email
+  const customer = await stripeCustomerSearch({
+    query: `email: \"${email}\"`,
+  })
+
+  if (customer == undefined) {
+    const newCustomer = await createStripeCustomer({ data: { email: email } })
+    stripeId = newCustomer.id
+  } else {
+    stripeId = customer.id
+  }
+
+  return await updateStripeId({
+    id: userId,
+    stripeId: stripeId,
+  })
+}
+```
+
+_web/src/layouts/MainLayout/MainLayout.js_
 
 ```js
 
 import { StripeProvider } from '@redwoodjs-stripe/web'
 
 // ...
+const { isAuthenticated } = useAuth()
 
-const { authUser } = useAuthentication()
+const customerId = isAuthenticated ? getStripeID() : ''
 
 // ...
 
- <Set
-   wrap={StripeProvider}
-   customer={{ 
-     search: isLoggedIn ? `email: "${authUser.email}"` : ''
-   }}
- >
-   <Route path="/category" page={CategoryPage} name="category" />
-   <Route path="/product" page={ProductPage} name="product" />
-   
-   // ...
-   
- </Set>
+return (
+    <StripeProvider customer={{ id: customerId }}>
+     // ...
+    </StripeProvider>
+ 
 ```
 
 ### Stripe Checkout hook
