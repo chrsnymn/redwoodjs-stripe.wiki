@@ -10,7 +10,7 @@ It's still a bit wild-westy but there are few rules:
 
 ## Development workflow
 
-To make contributing easier theres a script you can use. Of course you are more than welcome to do whatever.
+To make contributing easier there's a script you can use. Of course you are more than welcome to do whatever.
 1. Create a redwood app and install the `@redwoodjs-stripe` packages. This will scaffold out the demo-store and give you a place to start from. 
 
   ```
