@@ -1,4 +1,4 @@
-So contributors are welcome! Grab a ticket marked "contributors welcome" and go for it or create a ticket and open a PR. 
+So contributors are welcome! Grab a ticket and go for it or create a ticket and open a PR. If more information is needed just leave a comment and we will get to you asap :)
 
 
 ## Guidelines for contributing
