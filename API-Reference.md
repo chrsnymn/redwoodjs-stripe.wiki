@@ -501,6 +501,115 @@ The plugin comes with a few commands that can be accessed via the @redwoodjs-str
 npx @redwoodjs-stripe/cli@latest <command>
 ```
 
+## Custom Stripe API Calls
+
+<a name="custom--api-calls"></a>If the plugin in does not have what you need, it does not take away your ability to create your own Stripe API calls. In fact it makes it a little bit easier. 
+The[plugin sdl](https://github.com/chrisvdm/redwoodjs-stripe/tree/a74777a0b2e737847d2661244088d22c6acf75e8/api/src/schemas) already has defined some of the Stripe objects. There's already some [services](https://github.com/chrisvdm/redwoodjs-stripe/tree/a74777a0b2e737847d2661244088d22c6acf75e8/api/src/services) that you can use. You can import the `stripe` from the plugin for the `api` side. It will already have your Stripe API keys saved do no need to reinvent the wheel. 
+
+Example if you needed to get a [Stripe invoice](https://stripe.com/docs/api/invoices). It is not currently supported in the plugin so you would need to create your own Stripe API call.
+
+First set up the `api` side.
+
+1. Create custom service
+`api/src/services/invoices.js`
+```js
+import { stripe } from '@redwoodjs-stripe/api'
+
+export const invoice = async ({ id }) => {
+  const res = await stripe.list.invoices.retrieve(id)
+  return res
+}
+
+```
+
+2. Create custom sdl
+`api/src/graphql/invoices.sdl.js`
+```js
+export const schema = `
+  type invoice {
+    id: ID!
+    customer: String
+    description: String
+    payment_intent: String
+  }
+`
+```
+
+3. Create custom query
+`api/src/graphql/invoices.sdl.js`
+```js
+
+  //...
+
+  type Query {
+    invoice(id: ID!): invoice @requireAuth
+  }
+```
+Note: query name matches service name
+
+All done on the `api` side. Now to set up the `web` side
+
+This example will use Redwoodjs' [Cells](https://redwoodjs.com/docs/cells) to display the data. There are other ways to _trigger_ api calls that are free to use. Cells are just a bit easier because they manage the view (UI) according to the state of your API call. If you used the plugin setup command then you will have an example of a `Cell` at `web/src/components/StripeItemsCell/StripeItemsCell.js` (you can also find it [here](https://github.com/chrisvdm/redwoodjs-stripe/tree/main/cli/templates/js/web/src/components/StripeItemsCell))
+
+4. Generate a `<Cell/>`. 
+
+```
+yarn rw g cell Invoice
+```
+
+5. Import the `<InvoiceCell/>` wherever you need the UI to show.
+`web/src/pages/HomePage/HomePage.js`
+```js
+import InvoiceCell from 'src/components/InvoiceCell'
+
+const HomePage = () => {
+  return (
+    <div>
+      <h1>Home</h1>
+      <InvoiceCell id={'in_1NiCEu2eZvKYlo2CQgw5IdpD'} />
+    </div>
+  )
+}
+
+export default HomePage
+```
+
+6. Define a query for fetching an invoice inside the Cell.
+`web/src/components/InvoiceCell/InvoiceCell.js`
+```js
+export const QUERY = gql`
+  query($id: ID!) {
+    invoice(id: $id) {
+      description
+      customer
+    }
+  }
+`
+```
+
+7. Define UI based on status. 
+`web/src/components/InvoiceCell/InvoiceCell.js`
+```js
+  export const Loading = () => <div>Loading...</div>
+
+export const Empty = () => <div>Could not find the invoice you are looking for</div>
+
+export const Failure = ({ error }) => (
+  <div>Error loading invoice: {error.message}</div>
+)
+
+export const Success = ({ invoice }) => {
+  return(
+    <article>
+      <h3>Invoice for customer:{invoice.customer}
+      <p>{invoice.description}</p>
+    </article>
+  )
+}
+```
+
+And that's that
+
 ### Setup
 
 Sets up the plugin by copying boilerplate and creating a demo store.
