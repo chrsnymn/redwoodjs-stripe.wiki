@@ -10,7 +10,7 @@ The idea for this plugin was that after running a setup command you would receiv
 **In terminal**
 
 ```
-npx @redwoodjs-stripe/cli setup
+npx @redwoodjs-stripe/cli@latest setup
 ```
 
 Yip, that's it!
