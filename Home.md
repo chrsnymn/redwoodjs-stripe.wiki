@@ -31,6 +31,7 @@ import { stripeServices, stripeSchemas } from '@redwoodjs-stripe/api'
 ## Resources
 - [Quick Start](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Quick-Start)
 - [Installation](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Installation)
+- [Contributing Guide](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Contributing)
 - [API Reference](https://github.com/chrisvdm/redwoodjs-stripe/wik/API-Reference)
 - [Example Store](https://github.com/redwoodjs/example-store-stripe)
 - [Useful Links](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Useful-Links)
@@ -41,8 +42,8 @@ import { stripeServices, stripeSchemas } from '@redwoodjs-stripe/api'
 
 <a name="contribution"></a>
 
-- Try out this release and give [feedback](https://github.com/chrisvdm/redwoodjs-stripe/discussions/60)
 - Help maintain the [Redwoodjs-stripe-example-store repo](https://github.com/redwoodjs/example-store)
+- Contribute to the package. Contributing docs ([here](https://github.com/chrisvdm/redwoodjs-stripe/wiki/Contributing))
 - Send good vibes :)
 
 ## Thank you
