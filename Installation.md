@@ -12,6 +12,14 @@ yarn add @redwoodjs-stripe/api
 yarn add @redwoodjs-stripe/web
 ```
 
+### Adding Stripe API Keys
+Open your `.env` file in your app root and add your Stripe API keys as below. Make sure that your `.env` file is being ignored by Git. 
+```js
+STRIPE_SECRET_KEY='sk_...'
+STRIPE_PUBLISHABLE_KEY='pk_...'
+STRIPE_WEBHOOK_KEY='wk_...'
+```
+
 ### Importing services and sdl
 After installing the plugin you would need to add code to import the services and sdl. In order for your Redwoodjs app to use them they need to be imported and added to your graphQL handler. Below is just the simplest way to add them, but there a few ways depending on what your graphql.js file looks like.
 
