@@ -14,7 +14,7 @@ import { createStripeCustomer } from '@redwoodjs-stripe/api';
 
 <a name="api--stripe-provider">Uses React context to manage the StripeCart, store customer data and contain the plugin logic on the web side. You can choose to not use the provider but then you would have to manually manage customers when checking out and use your own cart.
 
-To use the provider wrap the store components or layout in the `<StripeProvider/>`.
+To use the provider wrap the store components or layout in the `<StripeProvider/>`. Put the Provider as high up in your "React DOM tree" as possible.
 
 **Example**
 
